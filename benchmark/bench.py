@@ -1,6 +1,5 @@
 import argparse
 import asyncio
-import statistics
 import time
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -78,13 +77,13 @@ async def run_benchmark(
         "concurrency": concurrency,
         "wall_time_s": round(wall_elapsed, 3),
         "rps": round(rps, 2),
-        "latency_mean_ms": round(statistics.mean(latencies), 2),
+        "latency_mean_ms": round(np.mean(latencies), 2),
         "latency_p50_ms": round(np.percentile(latencies, 50), 2),
         "latency_p95_ms": round(np.percentile(latencies, 95), 2),
         "latency_p99_ms": round(np.percentile(latencies, 99), 2),
         "latency_min_ms": round(latencies[0], 2),
         "latency_max_ms": round(latencies[-1], 2),
-        "inference_mean_ms": round(statistics.mean(inference_times), 2),
+        "inference_mean_ms": round(np.mean(inference_times), 2),
         "inference_p50_ms": round(np.percentile(inference_times, 50), 2),
         "inference_p95_ms": round(np.percentile(inference_times, 95), 2),
         "inference_p99_ms": round(np.percentile(inference_times, 99), 2),

@@ -125,4 +125,4 @@ uv run python -m benchmark.bench --url http://localhost:8000 --n 400 --concurren
 
 **Вывод:** Все метрики в рамках целевых порогов. Узкое место — не модель, а конкуренция запросов за CPU. Для снижения хвостовых задержек можно рассмотреть батчинг (накопление запросов за короткое окно в 10 мс) или горизонтальное масштабирование.
 
-Latency Distribution
+![Latency distribution](./benchmark/results/latency_distribution.png)
